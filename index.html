@@ -1,894 +1,490 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Kady Binate | Corporate &amp; Market Finance" data-title-fr="Kady Binate | Finance d'entreprise et de marché">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kady Ramata Binate | Finance &amp; Strategy Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-primary: #120f0c;
-      --bg-card: rgba(34, 28, 21, 0.78);
-      --bg-card-hover: rgba(48, 39, 29, 0.92);
-      --gold: #e3bc6e;
-      --gold-bright: #f7dc9c;
-      --gold-glow: rgba(227, 188, 110, 0.28);
-      --gold-soft: rgba(227, 188, 110, 0.22);
-      --text-main: #faf7f2;
-      --text-muted: #c9c0b1;
-      --border: rgba(227, 188, 110, 0.24);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: radial-gradient(circle at 15% 10%, rgba(227, 188, 110, 0.14), transparent 42%),
-                  radial-gradient(circle at 88% 25%, rgba(247, 220, 156, 0.09), transparent 45%),
-                  linear-gradient(180deg, #15110d 0%, #0e0b08 100%);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Cursor luminous aura */
-    .cursor-aura {
-      position: fixed;
-      width: 460px;
-      height: 460px;
-      border-radius: 50%;
-      pointer-events: none;
-      background: radial-gradient(circle, rgba(247, 220, 156, 0.13) 0%, rgba(227, 188, 110, 0.04) 45%, transparent 70%);
-      transform: translate(-50%, -50%);
-      z-index: 1;
-      transition: transform 0.08s ease-out;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 18px rgba(227, 188, 110, 0.14); }
-      50% { box-shadow: 0 0 32px rgba(247, 220, 156, 0.32); }
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(18, 15, 12, 0.82);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--text-main);
-      text-decoration: none;
-    }
-
-    .logo span {
-      color: var(--gold-bright);
-      text-shadow: 0 0 14px rgba(247, 220, 156, 0.45);
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      margin-left: 1.35rem;
-      font-size: 0.88rem;
-      transition: color 0.25s, text-shadow 0.25s;
-    }
-
-    nav a:hover {
-      color: var(--gold-bright);
-      text-shadow: 0 0 12px rgba(247, 220, 156, 0.5);
-    }
-
-    /* Sections */
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .section-divider {
-      border-top: 1px solid var(--border);
-    }
-
-    .section-label {
-      color: var(--gold);
-      font-size: 0.78rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-bottom: 0.45rem;
-      display: block;
-    }
-
-    h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.4rem;
-      font-weight: 700;
-      margin-bottom: 1.8rem;
-      color: var(--text-main);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 4.5rem 1.5rem 4rem;
-      max-width: 1040px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    .banner-frame {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      margin-bottom: 2.2rem;
-      animation: pulseGlow 4.5s infinite ease-in-out, floatSlow 6s infinite ease-in-out;
-    }
-
-    .banner-frame img {
-      width: 100%;
-      display: block;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      padding: 0.38rem 1rem;
-      border: 1px solid var(--gold-soft);
-      border-radius: 999px;
-      font-size: 0.8rem;
-      color: var(--gold-bright);
-      margin-bottom: 1.2rem;
-      background: rgba(227, 188, 110, 0.1);
-      box-shadow: 0 0 20px rgba(227, 188, 110, 0.15);
-    }
-
-    .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.7rem, 5.5vw, 4.3rem);
-      line-height: 1.08;
-      margin-bottom: 1.1rem;
-    }
-
-    .hero h1 span {
-      color: var(--gold-bright);
-      font-style: italic;
-      text-shadow: 0 0 22px rgba(247, 220, 156, 0.35);
-    }
-
-    .hero p {
-      max-width: 720px;
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #15100b;
-      padding: 0.78rem 1.55rem;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-      box-shadow: 0 0 24px rgba(227, 188, 110, 0.32);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 34px rgba(247, 220, 156, 0.5);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
-      color: var(--text-main);
-      padding: 0.78rem 1.55rem;
-      border-radius: 9px;
-      font-size: 0.92rem;
-      text-decoration: none;
-      transition: border-color 0.25s, color 0.25s, box-shadow 0.25s;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-      box-shadow: 0 0 20px rgba(227, 188, 110, 0.22);
-    }
-
-    /* Clickable Accordions (Career Path & Projects) */
-    .vertical-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      position: relative;
-    }
-
-    .career-line {
-      border-left: 2px solid rgba(227, 188, 110, 0.35);
-      padding-left: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    details.accordion-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
-      overflow: hidden;
-    }
-
-    details.accordion-box:hover,
-    details.accordion-box[open] {
-      background: var(--bg-card-hover);
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 26px rgba(227, 188, 110, 0.18);
-    }
-
-    details.accordion-box > summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      user-select: none;
-    }
-
-    details.accordion-box > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .summary-left {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .summary-meta {
-      font-size: 0.78rem;
-      color: var(--gold);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-weight: 500;
-    }
-
-    .summary-title {
-      font-size: 1.12rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .summary-toggle {
-      width: 30px;
-      height: 30px;
-      min-width: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      color: var(--gold-bright);
-      font-size: 1.1rem;
-      background: rgba(227, 188, 110, 0.08);
-      transition: transform 0.25s, background 0.25s;
-    }
-
-    details.accordion-box[open] .summary-toggle {
-      transform: rotate(45deg);
-      background: rgba(227, 188, 110, 0.2);
-    }
-
-    .accordion-body {
-      padding: 0 1.5rem 1.4rem;
-      border-top: 1px solid rgba(227, 188, 110, 0.12);
-      padding-top: 1rem;
-      color: var(--text-muted);
-      font-size: 0.94rem;
-    }
-
-    .accordion-body ul {
-      list-style: none;
-      margin-bottom: 0.9rem;
-    }
-
-    .accordion-body li {
-      position: relative;
-      padding-left: 1.15rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .accordion-body li::before {
-      content: "•";
-      color: var(--gold-bright);
-      position: absolute;
-      left: 0;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.6rem;
-    }
-
-    .tag {
-      font-size: 0.75rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      background: rgba(227, 188, 110, 0.1);
-      color: var(--gold-bright);
-      border: 1px solid var(--gold-soft);
-    }
-
-    .inline-link {
-      display: inline-block;
-      margin-top: 0.85rem;
-      color: var(--gold-bright);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.9rem;
-    }
-
-    .inline-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Tools Section */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-
-    .tool-tile {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.2rem 1.3rem;
-      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-    }
-
-    .tool-tile:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 22px rgba(227, 188, 110, 0.22);
-    }
-
-    .tool-name {
-      font-weight: 600;
-      color: var(--gold-bright);
-      font-size: 1rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .tool-use {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    /* Certifications Editorial Layout */
-    .cert-heading-row {
-      display: flex;
-      align-items: baseline;
-      gap: 0.75rem;
-      margin-bottom: 2.2rem;
-    }
-
-    .cert-heading-row h2 {
-      margin-bottom: 0;
-    }
-
-    .cert-count {
-      color: var(--gold-bright);
-      font-size: 0.95rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-    }
-
-    .cert-list {
-      border-top: 1px solid var(--border);
-    }
-
-    .cert-row {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 1rem 2.5rem;
-      padding: 1.5rem 0;
-      border-bottom: 1px solid var(--border);
-      align-items: start;
-      transition: background 0.25s;
-    }
-
-    .cert-row:hover {
-      background: rgba(227, 188, 110, 0.03);
-    }
-
-    .cert-issuer {
-      color: var(--gold);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding-top: 0.18rem;
-    }
-
-    .cert-items {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .cert-items li {
-      color: var(--text-main);
-      font-size: 0.98rem;
-      line-height: 1.5;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 3.5rem 1.5rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 1.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .footer-links a {
-      color: var(--gold-bright);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .footer-links a:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 720px) {
-      nav { display: none; }
-      .cert-row {
-        grid-template-columns: 1fr;
-        gap: 0.55rem;
-      }
-      .cursor-aura { display: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kady Binate | Corporate &amp; Market Finance</title>
+<meta name="description" content="Kady Binate, Master's graduate in International Finance. M&amp;A, valuation, financial control and AI applied to finance.">
+<meta name="theme-color" content="#110c0a">
+<meta property="og:title" content="Kady Binate | Corporate &amp; Market Finance">
+<meta property="og:description" content="M&amp;A, valuation, financial control and AI applied to finance.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23110c0a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23d4af6a'%3EKB%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#110c0a;--bg2:#1a1210;--card:#17110e;--gold:#d4af6a;--gold2:#f0d28a;--gold-d:#8f6f35;--ivory:#f4ead8;--mut:rgba(244,234,216,.62);--faint:rgba(244,234,216,.14);--serif:Georgia,'Times New Roman','DejaVu Serif',serif;--sans:'Helvetica Neue',Arial,'DejaVu Sans',sans-serif;--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ivory);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 85% -5%,rgba(150,105,40,.22),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(110,75,30,.12),transparent 60%);z-index:0}
+main,header.nav,footer{position:relative;z-index:1}
+a{color:inherit}
+html[data-lang="fr"] .en,html[data-lang="en"] .fr{display:none}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#1a1210;padding:8px 14px;border-radius:8px;z-index:50}
+.skip:focus{left:12px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(17,12,10,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--faint)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{font-family:var(--serif);font-size:22px;text-decoration:none;letter-spacing:-.3px}
+.logo em{color:var(--gold);font-style:italic}
+.nav nav{margin-left:auto;display:flex;gap:26px}
+.nav nav a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--mut);transition:color .2s}
+.nav nav a:hover,.nav nav a:focus-visible{color:var(--gold2)}
+.lang{display:flex;border:1px solid var(--faint);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 11px var(--mono);letter-spacing:.14em;padding:7px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#1a1210}
+.menu-btn{display:none;background:none;border:1px solid var(--faint);color:var(--ivory);border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:13px 22px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);transition:.25s;cursor:pointer;background:none;font-family:var(--sans)}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:#1a1210}
+.btn.solid{background:linear-gradient(135deg,var(--gold2),var(--gold-d));color:#1a1210;border-color:transparent;font-weight:700}
+.btn.solid:hover{filter:brightness(1.1)}
+.nav .btn{padding:9px 16px;font-size:11px}
+
+/* hero */
+.hero{padding:56px 0 30px}
+.hero > .wrap:first-child{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.term{display:inline-flex;align-items:center;gap:10px;font:13px var(--mono);border:1px solid rgba(212,175,106,.4);background:rgba(0,0,0,.35);border-radius:999px;padding:8px 16px;color:var(--ivory)}
+.term:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.term b{color:var(--gold);font-weight:400}
+.term .cur{width:7px;height:15px;background:var(--ivory);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.kicker{display:flex;align-items:center;gap:14px;margin:30px 0 8px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.kicker:before{content:"";width:34px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,10vw,128px);line-height:.95;letter-spacing:-.03em;background:linear-gradient(180deg,#fffaf0,#e6d3ab);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{display:block;font-size:.66em;font-style:italic;letter-spacing:-.02em;margin-top:6px;background:linear-gradient(100deg,#b8924a 20%,#f6dc9c 45%,#b8924a 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,40%{background-position:100% 0}100%{background-position:-20% 0}}
+.hero-line{height:1.5px;background:linear-gradient(90deg,var(--gold),transparent);margin:22px 0 18px;max-width:560px;position:relative}
+.hero-line:after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:#fff3d6;box-shadow:0 0 12px 3px rgba(255,243,214,.55);animation:run 5s linear infinite}
+@keyframes run{0%{left:0;opacity:0}10%{opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
+.roles{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;line-height:2;color:var(--ivory)}
+.roles b{color:var(--gold);font-weight:700}
+.lead{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--mut);margin:16px 0 26px;max-width:540px;line-height:1.5}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.badge{font-size:12px;border:1px solid var(--faint);border-radius:12px;padding:10px 14px;background:rgba(0,0,0,.25)}
+.badge small{display:block;font:11px var(--mono);letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.badge strong{font-family:var(--serif);font-weight:400;font-size:16px}
+
+.stage{position:relative;width:min(460px,100%);aspect-ratio:1;margin-inline:auto}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(212,175,106,.28);inset:0}
+.ring.r2{inset:7%;border:1px dotted rgba(212,175,106,.5);animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,rgba(212,175,106,.28),transparent 68%)}
+.arch{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:282/360;transform:translate(-50%,-50%);border-radius:999px 999px 0 0;background:radial-gradient(circle at 50% 38%,#e9c97f,#9a7436 58%,#3a2a17);border:2px solid var(--gold);overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.arch:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,243,214,.22) 50%,transparent 60%);transform:translateX(-120%);animation:sweep 8s ease-in-out 1s infinite}
+@keyframes sweep{0%,45%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.arch-frame{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:282/360;transform:translate(calc(-50% + 4.6%),calc(-50% + 3.6%));border-radius:999px 999px 0 0;border:1.5px solid rgba(212,175,106,.5);z-index:-1}
+.orb{position:absolute;font:11px var(--mono);letter-spacing:.2em;color:var(--gold);display:flex;align-items:center;gap:8px}
+.orb:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.o1{left:6%;top:12%}.o2{right:-2%;top:22%}.o3{left:-3%;top:58%}.o4{right:2%;top:76%}
+.tw{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--ivory);animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0}50%{opacity:1}}
+
+/* stats */
+.stats{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--faint);border-radius:20px;background:rgba(0,0,0,.25);margin:46px 0 10px;overflow:hidden}
+.stats li{padding:22px 18px;border-right:1px solid var(--faint)}
+.stats li:last-child{border:0}
+.stats strong{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1;color:var(--gold2)}
+.stats span{font-size:12px;color:var(--mut);display:block;margin-top:8px;line-height:1.35}
+
+/* section heads */
+section{padding:84px 0 10px}
+.sh{margin-bottom:38px}
+.sh-top{display:flex;justify-content:space-between;gap:16px;font:12px var(--mono);letter-spacing:.24em;text-transform:uppercase}
+.sh-label{color:var(--gold)}.sh-label i{font-style:normal;opacity:.55;margin-right:6px}
+.sh-right{color:var(--mut);opacity:.7}
+.sh-title{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,54px);line-height:1.12;margin:10px 0 14px;max-width:860px;letter-spacing:-.01em}
+.sh-title em{font-style:italic;background:linear-gradient(90deg,#b8924a,#f0d28a,#c9a15a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh-line{height:1.5px;background:linear-gradient(90deg,var(--gold),rgba(212,175,106,.35) 55%,transparent);position:relative}
+.sh-line b{position:absolute;top:-4px;left:0;width:9px;height:9px;border-radius:50%;background:#fff3d6;box-shadow:0 0 14px 4px rgba(255,243,214,.5);animation:run 7s linear infinite}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:48px}
+.about p{font-size:17px;color:rgba(244,234,216,.86);margin-bottom:16px;max-width:640px}
+.princ{list-style:none;display:grid;gap:14px;margin-top:28px}
+.princ li{border:1px solid var(--faint);border-radius:16px;padding:18px 20px;background:rgba(0,0,0,.2);display:grid;grid-template-columns:34px 1fr;column-gap:10px}
+.princ i{font:italic 15px var(--serif);color:var(--gold);grid-row:span 2;padding-top:3px}
+.princ h3{font-family:var(--serif);font-weight:400;font-size:21px}
+.princ p{font-size:14.5px;color:var(--mut);margin:4px 0 0}
+.facts{border:1px solid var(--faint);border-radius:20px;padding:24px;background:rgba(0,0,0,.25);align-self:start}
+.facts h3{font:12px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.mile{list-style:none;margin-top:10px}
+.mile li{position:relative;padding:14px 0 14px 22px;border-left:1px solid rgba(212,175,106,.35);margin-left:5px}
+.mile li:before{content:"";position:absolute;left:-5px;top:21px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.mile time{font:11px var(--mono);letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.mile p{font-size:14.5px;color:var(--ivory);margin-top:3px}
+
+/* projects */
+.projs{display:grid;gap:22px}
+.proj{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:20px;border:1px solid rgba(212,175,106,.28);border-radius:24px;padding:34px;background:linear-gradient(135deg,#1d1511,#0f0a08);overflow:hidden}
+.proj:before{content:"";position:absolute;inset:0;background:radial-gradient(520px 300px at 85% 40%,rgba(120,85,32,.38),transparent 70%);pointer-events:none}
+.proj:after{content:"";position:absolute;top:0;left:-30%;width:30%;height:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);animation:edge 6s linear infinite}
+@keyframes edge{to{left:130%}}
+.proj > *{position:relative}
+.proj-lab{font:11.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.proj-lab i{font-style:normal;opacity:.55;margin-right:8px}
+.proj h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin:10px 0 8px}
+.proj-desc{font-family:var(--serif);font-style:italic;color:var(--mut);font-size:17px;max-width:540px}
+.proj-stats{list-style:none;display:flex;flex-wrap:wrap;gap:12px 34px;border-top:1px solid rgba(212,175,106,.3);margin-top:20px;padding-top:16px}
+.proj-stats strong{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.proj-stats span{font:11.5px var(--mono);color:var(--mut)}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags li{font:11.5px var(--mono);border:1px solid rgba(212,175,106,.4);background:rgba(212,175,106,.07);border-radius:999px;padding:5px 12px}
+details{margin-top:18px}
+summary{cursor:pointer;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);list-style:none;display:inline-flex;gap:8px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:16px;transition:transform .25s}
+details[open] summary:after{content:"–"}
+details ul{margin-top:12px;padding-left:18px;color:rgba(244,234,216,.85);font-size:14.5px;display:grid;gap:7px}
+.proj-motif{display:grid;place-items:center}
+.proj-motif svg{width:100%;max-width:380px;overflow:visible}
+.mo-grid path,.mo-axis{stroke:var(--faint);fill:none;stroke-width:1}
+.mo-axis{stroke:rgba(244,234,216,.35)}
+.bar{fill:url(#none);fill:var(--gold);opacity:.85;transform-origin:50% 100%;transform-box:fill-box;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.bar:nth-of-type(odd){fill:#c79a4b}
+@keyframes grow{from{transform:scaleY(0)}}
+.mo-dash{fill:none;stroke:var(--ivory);stroke-opacity:.6;stroke-width:1.5;stroke-dasharray:4 4}
+.mo-dots circle{fill:var(--ivory)}
+.mo-txt text{font:11px var(--mono);fill:var(--mut)}
+.mo-chip rect{fill:rgba(0,0,0,.4);stroke:var(--gold);stroke-opacity:.55}
+.mo-chip text{font:11px var(--mono);fill:var(--ivory)}
+.mo-node rect{fill:rgba(0,0,0,.4);stroke:var(--gold);stroke-opacity:.5}
+.mo-node.hot rect{fill:rgba(212,175,106,.2);stroke-opacity:1}
+.mo-node text{font:12px var(--mono);fill:var(--ivory)}
+.mo-line{fill:none;stroke:var(--gold);stroke-opacity:.6;stroke-dasharray:3 4}
+.mo-pulse{fill:#fff3d6}
+.mo-fill{fill:rgba(212,175,106,.12)}
+.mo-draw{fill:none;stroke:var(--gold2);stroke-width:3.5;stroke-dasharray:520;animation:draw 7s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:520}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:520}}
+.mo-hot{fill:#fff3d6}
+
+/* toolkit */
+.tkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border:1px solid var(--faint);border-radius:24px;padding:16px;background:linear-gradient(135deg,rgba(70,48,22,.35),rgba(0,0,0,.25))}
+.tk{border:1px solid var(--faint);border-radius:16px;padding:20px 20px 18px;background:rgba(10,7,6,.55);transition:.25s;min-height:170px}
+.tk:hover{border-color:rgba(212,175,106,.6);transform:translateY(-2px)}
+.tk-n{font:11px var(--mono);letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:12px}
+.tk-1{font-family:var(--serif);font-size:23px;line-height:1.25}
+.tk-1 small{font:11px var(--mono);color:var(--gold);letter-spacing:.14em;margin-left:6px}
+.tk-2{font-family:var(--serif);font-size:18px;margin-top:4px;color:rgba(244,234,216,.85)}
+.tk-3{font-family:var(--serif);font-size:16px;margin-top:6px;color:var(--mut)}
+
+/* credentials */
+.creds{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cred{border:1px solid rgba(212,175,106,.28);border-radius:20px;padding:24px;background:linear-gradient(160deg,#1d1511,#0f0a08)}
+.cred-big{font-family:var(--serif);font-size:46px;line-height:1;color:var(--gold2)}
+.cred-lab{font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:8px 0 14px}
+.cred h3{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:6px}
+.cred p:last-child{font-size:14px;color:var(--mut)}
+.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.cert{border-top:1px solid rgba(212,175,106,.35);padding-top:14px}
+.cert h3{font:12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.cert ul{list-style:none;display:grid;gap:7px;font-size:14px;color:rgba(244,234,216,.86)}
+
+/* experience */
+.cols{display:grid;gap:54px}
+.cols h3.sub{font:12px var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.job{display:grid;grid-template-columns:200px 1fr;gap:26px;padding:26px 0;border-top:1px solid var(--faint)}
+.job-side time{font:12px var(--mono);letter-spacing:.1em;color:var(--gold);display:block;text-transform:uppercase}
+.job-side span{font-size:13px;color:var(--mut)}
+.job-main h4{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2}
+.job-org{color:var(--ivory);margin:3px 0 12px;font-size:15px}
+.muted{color:var(--mut)}
+.job-main ul{padding-left:18px;display:grid;gap:7px;font-size:15px;color:rgba(244,234,216,.86)}
+.job-txt{font-size:15px;color:rgba(244,234,216,.86);margin-top:8px;max-width:760px}
+
+/* contact */
+.contact{padding-bottom:70px}
+.cbox{border:1px solid rgba(212,175,106,.3);border-radius:28px;padding:44px;background:radial-gradient(600px 300px at 90% 0,rgba(130,92,36,.35),transparent 70%),linear-gradient(135deg,#1d1511,#0f0a08);display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.cbox p.lead2{font-family:var(--serif);font-size:20px;color:rgba(244,234,216,.85);max-width:520px}
+.clinks{display:grid;gap:0}
+.cl{display:grid;grid-template-columns:auto 1fr;text-decoration:none;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border-radius:2px;overflow:hidden;margin-bottom:10px;transition:.2s}
+.cl span:first-child{background:#1a1210;padding:18px 22px;font-weight:300;letter-spacing:.22em;min-width:150px;border:1px solid var(--faint);border-right:0}
+.cl span:last-child{background:linear-gradient(135deg,#6b4f23,#573f1c);padding:18px 22px;font-weight:700;letter-spacing:.12em;word-break:break-all;display:flex;align-items:center}
+.cl:hover{filter:brightness(1.18);transform:translateX(3px)}
+.cl.copy{border:0;background:none;cursor:pointer;color:inherit;font-family:inherit;text-align:left;width:100%}
+.cvbtn{margin-top:22px}
+footer{border-top:1px solid var(--faint);padding:28px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+ .hero > .wrap:first-child{grid-template-columns:1fr}
+ .stage{width:min(380px,100%);order:-1}
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .stats li:nth-child(3){border-right:0}.stats li:nth-child(-n+3){border-bottom:1px solid var(--faint)}
+ .about,.cbox{grid-template-columns:1fr}
+ .proj{grid-template-columns:1fr}
+ .tkgrid{grid-template-columns:repeat(2,1fr)}
+ .creds,.certs{grid-template-columns:repeat(2,1fr)}
+ .job{grid-template-columns:1fr;gap:6px}
+ .nav nav{display:none;position:absolute;top:68px;left:0;right:0;background:rgba(17,12,10,.97);flex-direction:column;padding:18px 24px;gap:16px;border-bottom:1px solid var(--faint)}
+ .nav nav.open{display:flex}
+ .menu-btn{display:block;margin-left:auto}
+ .nav .lang{margin-left:0}.nav .btn.cvnav{display:none}
+}
+@media (max-width:560px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stats li{border-right:1px solid var(--faint)!important;border-bottom:1px solid var(--faint)!important}
+ .stats li:nth-child(2n){border-right:0!important}.stats li:nth-last-child(-n+2){border-bottom:0!important}
+ .tkgrid,.creds,.certs{grid-template-columns:1fr}
+ .proj,.cbox{padding:24px}
+ .orb{display:none}
+ .cl span:first-child{min-width:0;padding:16px}
+ .cl{grid-template-columns:1fr}.cl span:first-child{border-right:1px solid var(--faint)}
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#main"><span class="en" lang="en">Skip to content</span><span class="fr" lang="fr">Aller au contenu</span></a>
+<header class="nav" id="top"><div class="wrap">
+  <a class="logo" href="#top">Kady <em>Binate</em></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#about"><span class="en" lang="en">About</span><span class="fr" lang="fr">À propos</span></a><a href="#work"><span class="en" lang="en">Work</span><span class="fr" lang="fr">Projets</span></a><a href="#toolkit"><span class="en" lang="en">Toolkit</span><span class="fr" lang="fr">Compétences</span></a><a href="#credentials"><span class="en" lang="en">Credentials</span><span class="fr" lang="fr">Certifications</span></a><a href="#experience"><span class="en" lang="en">Experience</span><span class="fr" lang="fr">Parcours</span></a><a href="#contact">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button></div>
+  <a class="btn cvnav" href="Kady-Ramata-Binate-CV.pdf" download><span class="en" lang="en">Resume</span><span class="fr" lang="fr">CV</span></a>
+  <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false" type="button">☰</button>
+</div></header>
 
-  <div class="cursor-aura" id="cursorAura"></div>
-
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">Kady <span>Binate.</span></a>
-      <nav>
-        <a href="#career">Career Path</a>
-        <a href="#projects">Projects</a>
-        <a href="#tools">Tools</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<main id="main">
+<section class="hero" style="padding-top:56px"><div class="wrap">
+  <div>
+    <div class="term"><b>~/kady $</b> invest --long-term <span class="cur"></span></div>
+    <p class="kicker"><span class="en" lang="en">Master's graduate · International Finance</span><span class="fr" lang="fr">Diplômée du Master in International Finance</span></p>
+    <h1>Kady <em>Binate.</em></h1>
+    <div class="hero-line"></div>
+    <p class="roles">M&amp;A advisory · Transaction services · Asset management<br>Corporate finance · Valuation · Financial control<br>ESG · Fintech · <b>AI &amp; data in finance</b></p>
+    <p class="lead"><span class="en" lang="en">Reading the numbers. Building long-term value.</span><span class="fr" lang="fr">Lire les chiffres. Construire de la valeur à long terme.</span></p>
+    <div class="cta"><a class="btn solid" href="#work"><span class="en" lang="en">Explore my work</span><span class="fr" lang="fr">Voir mes projets</span></a><a class="btn" href="Kady-Ramata-Binate-CV.pdf" download><span class="en" lang="en">Download resume</span><span class="fr" lang="fr">Télécharger mon CV</span></a></div>
+    <div class="badges">
+      <div class="badge"><small>Harvard · GCCH 2026</small><strong><span class="en" lang="en">Team leader</span><span class="fr" lang="fr">Cheffe d'équipe</span></strong></div>
+      <div class="badge"><small>BNP Paribas</small><strong><span class="en" lang="en">IT Management Controller</span><span class="fr" lang="fr">Contrôleur de gestion IT</span></strong></div>
     </div>
-  </header>
+  </div>
+  <div class="stage" aria-hidden="false">
+    <div class="glow"></div><div class="ring"></div><div class="ring r2"></div>
+    <span class="orb o1">M&amp;A</span><span class="orb o2">ESG</span><span class="orb o3">DCF</span><span class="orb o4">RISK</span>
+    <span class="tw" style="left:20%;top:8%"></span><span class="tw" style="left:88%;top:44%;animation-delay:1.2s"></span><span class="tw" style="left:12%;top:82%;animation-delay:2.2s"></span>
+    <div class="arch-frame"></div>
+    <div class="arch"><img src="portrait.webp" width="720" height="922" alt="Illustrated portrait of Kady Binate: long wavy hair, glasses, dark blazer" fetchpriority="high"></div>
+  </div>
+</div>
+<div class="wrap"><ul class="stats" aria-label="Key figures"><li><strong>7</strong><span><span class="en" lang="en">IT services followed</span><span class="fr" lang="fr">services IT suivis</span></span></li><li><strong>-40%</strong><span><span class="en" lang="en">estimate preparation time</span><span class="fr" lang="fr">de temps de préparation des estimés</span></span></li><li><strong>3</strong><span><span class="en" lang="en">finance roles</span><span class="fr" lang="fr">expériences en finance</span></span></li><li><strong>4</strong><span><span class="en" lang="en">Bloomberg certifications</span><span class="fr" lang="fr">certifications Bloomberg</span></span></li><li><strong>875</strong><span><span class="en" lang="en">TOEIC score, out of 990</span><span class="fr" lang="fr">score TOEIC, sur 990</span></span></li><li><strong>4</strong><span><span class="en" lang="en">languages</span><span class="fr" lang="fr">langues</span></span></li></ul></div>
+</section>
 
-  <!-- HERO -->
-  <section class="hero reveal">
-    <div class="banner-frame">
-      <img src="banner.svg" alt="Kady Ramata Binate Banner" onerror="this.parentElement.style.display='none';" />
-    </div>
-    <span class="hero-tag">Corporate Finance · Financial Control · Valuation · M&amp;A &amp; Strategy</span>
-    <h1>Reading the numbers.<br><span>Illuminating strategic decisions.</span></h1>
-    <p>
-      Click on any experience or project box below to expand key responsibilities, methodologies, and outcomes across financial control, valuation, M&amp;A, econometrics, and data analytics.
-    </p>
-    <div class="hero-buttons">
-      <a href="#career" class="btn-primary">Explore Career Path</a>
-      <a href="#projects" class="btn-outline">View Projects</a>
-      <a href="https://github.com/kady-r-binate" target="_blank" class="btn-outline">GitHub Profile</a>
-    </div>
-  </section>
+<section id="about"><div class="wrap">
+<header class="sh reveal">
+  <div class="sh-top"><span class="sh-label"><i>01</i> <span class="en" lang="en">About</span><span class="fr" lang="fr">À propos</span></span><span class="sh-right"><span class="en" lang="en">Who I am</span><span class="fr" lang="fr">Qui je suis</span></span></div>
+  <h2 class="sh-title"><span class="en" lang="en">Finance that <em>holds up under questions.</em></span><span class="fr" lang="fr">Une finance qui <em>tient face aux questions.</em></span></h2>
+  <div class="sh-line"><b></b></div>
+</header>
+<div class="about">
+  <div class="reveal">
+    <p><span class="en" lang="en">I'm a finance graduate with experience in corporate finance, credit analysis and M&amp;A advisory, across Paris, Loches and Abidjan.</span><span class="fr" lang="fr">Je suis diplômée en finance, avec une expérience en finance d'entreprise, en analyse de crédit et en conseil M&amp;A, entre Paris, Loches et Abidjan.</span></p>
+    <p><span class="en" lang="en">At BNP Paribas, I tracked and reconciled the budgets of seven IT services and automated reporting in Excel and Power BI. I like work where numbers have to be defended: valuations, scenarios, variance analysis.</span><span class="fr" lang="fr">Chez BNP Paribas, j'ai suivi et fiabilisé les budgets de sept services IT et automatisé les reportings sous Excel et Power BI. J'aime le travail où les chiffres doivent être défendus : valorisations, scénarios, analyse des écarts.</span></p>
+    <p><span class="en" lang="en">My thesis looks at how ESG criteria shape M&amp;A deals advised by leading investment banks. I am now looking for a role in Transaction Services, M&amp;A advisory or asset management.</span><span class="fr" lang="fr">Mon mémoire étudie l'influence des critères ESG sur les opérations de M&amp;A conseillées par les grandes banques d'investissement. Je recherche désormais un poste en Transaction Services, en conseil M&amp;A ou en gestion d'actifs.</span></p>
+    <ol class="princ"><li><i>i.</i><h3><span class="en" lang="en">Challenge the assumptions</span><span class="fr" lang="fr">Challenger les hypothèses</span></h3><p><span class="en" lang="en">Reviews with business owners to question each hypothesis before it reaches a forecast.</span><span class="fr" lang="fr">Des revues avec les responsables métiers pour questionner chaque hypothèse avant qu'elle n'entre dans une prévision.</span></p></li><li><i>ii.</i><h3><span class="en" lang="en">Test the scenarios</span><span class="fr" lang="fr">Tester les scénarios</span></h3><p><span class="en" lang="en">Central, optimistic and prudent cases, so risk is priced in before the decision.</span><span class="fr" lang="fr">Scénarios central, optimiste et prudent, pour intégrer le risque avant la décision.</span></p></li><li><i>iii.</i><h3><span class="en" lang="en">Make the data reliable</span><span class="fr" lang="fr">Fiabiliser les données</span></h3><p><span class="en" lang="en">Budgets, estimates and actuals must reconcile before anyone relies on them.</span><span class="fr" lang="fr">Budgets, estimés et réalisés doivent se recouper avant que l'on s'appuie dessus.</span></p></li></ol>
+  </div>
+  <aside class="facts reveal"><h3><span class="en" lang="en">Milestones</span><span class="fr" lang="fr">Étapes clés</span></h3><ol class="mile"><li><time>2021 – 2023</time><p><span class="en" lang="en">International Bachelor in Business Administration at BEM, Abidjan.</span><span class="fr" lang="fr">International Bachelor in Business Administration à BEM, Abidjan.</span></p></li><li><time>May – Sept. 2023</time><p><span class="en" lang="en">Financial analyst at EMYR Conseils: models, valuations, M&A missions.</span><span class="fr" lang="fr">Analyste financier chez EMYR Conseils : modèles, valorisations, missions M&A.</span></p></li><li><time>2024 – 2026</time><p><span class="en" lang="en">Master in International Finance at Rennes School of Business.</span><span class="fr" lang="fr">Master in International Finance à Rennes School of Business.</span></p></li><li><time>Sept. 2025 – Aug. 2026</time><p><span class="en" lang="en">IT Management Controller at BNP Paribas, IT Finance Department.</span><span class="fr" lang="fr">Contrôleur de gestion IT chez BNP Paribas, Direction Financière IT.</span></p></li><li><time>2026</time><p><span class="en" lang="en">Team leader at the Global Case Competition at Harvard.</span><span class="fr" lang="fr">Cheffe d'équipe au Global Case Competition at Harvard.</span></p></li></ol></aside>
+</div>
+</div></section>
 
-  <!-- CAREER PATH (VERTICAL) -->
-  <section id="career" class="container section-divider reveal">
-    <span class="section-label">Vertical Journey</span>
-    <h2>Career Path</h2>
+<section id="work"><div class="wrap">
+<header class="sh reveal">
+  <div class="sh-top"><span class="sh-label"><i>02</i> <span class="en" lang="en">Selected work</span><span class="fr" lang="fr">Projets</span></span><span class="sh-right"><span class="en" lang="en">Four projects</span><span class="fr" lang="fr">Quatre projets</span></span></div>
+  <h2 class="sh-title"><span class="en" lang="en">Analyses with <em>a conclusion.</em></span><span class="fr" lang="fr">Des analyses avec <em>une conclusion.</em></span></h2>
+  <div class="sh-line"><b></b></div>
+</header>
+<div class="projs"><article class="proj reveal">
+  <div class="proj-body">
+    <p class="proj-lab"><i>01</i> <span class="en" lang="en">M&amp;A · ESG · Master's thesis</span><span class="fr" lang="fr">M&amp;A · ESG · Mémoire de Master</span></p>
+    <h3><span class="en" lang="en">ESG in M&amp;A transactions</span><span class="fr" lang="fr">L'ESG dans les opérations de M&amp;A</span></h3>
+    <p class="proj-desc"><span class="en" lang="en">How ESG criteria shape deals advised by leading investment banks, in the European energy sector, 2018 to 2025.</span><span class="fr" lang="fr">Comment les critères ESG influencent les opérations conseillées par les grandes banques d'investissement, dans le secteur énergétique européen, de 2018 à 2025.</span></p>
+    <ul class="proj-stats"><li><strong>1,414</strong><span><span class="en" lang="en">deals analysed</span><span class="fr" lang="fr">transactions analysées</span></span></li><li><strong>2018–25</strong><span><span class="en" lang="en">European energy</span><span class="fr" lang="fr">énergie européenne</span></span></li><li><strong>Python</strong><span><span class="en" lang="en">data pipeline</span><span class="fr" lang="fr">pipeline de données</span></span></li></ul>
+    <ul class="tags"><li>Python</li><li>Bloomberg</li><li>League tables</li><li>ESG</li></ul>
+    <details><summary><span class="en" lang="en">Case study</span><span class="fr" lang="fr">Étude de cas</span></summary><ul><li><span class="en" lang="en">Analysis of European transactions to assess how ESG criteria influence deal practices and economic outcomes.</span><span class="fr" lang="fr">Analyse de transactions européennes pour évaluer l'influence des critères ESG sur les pratiques de transaction et les résultats économiques.</span></li><li><span class="en" lang="en">Python data pipeline built on a Bloomberg dataset of 1,414 deals.</span><span class="fr" lang="fr">Pipeline de données en Python construit sur un jeu de données Bloomberg de 1 414 transactions.</span></li><li><span class="en" lang="en">League table analysis of the leading advisory banks.</span><span class="fr" lang="fr">Analyse des league tables des principales banques conseil.</span></li></ul></details>
+  </div>
+  <div class="proj-motif" aria-hidden="true"><svg viewBox="0 0 360 220" aria-hidden="true">
+<g class="mo-grid"><path d="M20 190H340M20 140H340M20 90H340"/></g>
+<rect class="bar" x="34" y="130" width="28" height="60" rx="4" style="--d:.0s"/><rect class="bar" x="76" y="112" width="28" height="78" rx="4" style="--d:.08s"/>
+<rect class="bar" x="118" y="120" width="28" height="70" rx="4" style="--d:.16s"/><rect class="bar" x="160" y="84" width="28" height="106" rx="4" style="--d:.24s"/>
+<rect class="bar" x="202" y="96" width="28" height="94" rx="4" style="--d:.32s"/><rect class="bar" x="244" y="62" width="28" height="128" rx="4" style="--d:.4s"/>
+<rect class="bar" x="286" y="48" width="28" height="142" rx="4" style="--d:.48s"/>
+<polyline class="mo-dash" points="48,118 90,100 132,108 174,72 216,84 258,50 300,36"/>
+<g class="mo-dots"><circle cx="48" cy="118" r="3"/><circle cx="90" cy="100" r="3"/><circle cx="132" cy="108" r="3"/><circle cx="174" cy="72" r="3"/><circle cx="216" cy="84" r="3"/><circle cx="258" cy="50" r="3"/><circle cx="300" cy="36" r="3"/></g>
+<g class="mo-txt"><text x="34" y="210">2018</text><text x="286" y="210">2025</text></g>
+<g class="mo-chip"><rect x="20" y="8" width="110" height="24" rx="12"/><text x="75" y="24" text-anchor="middle">European energy</text></g></svg></div>
+</article><article class="proj reveal">
+  <div class="proj-body">
+    <p class="proj-lab"><i>02</i> <span class="en" lang="en">M&amp;A · Valuation · Case competition</span><span class="fr" lang="fr">M&amp;A · Valorisation · Compétition</span></p>
+    <h3><span class="en" lang="en">Harvard Global Case Competition</span><span class="fr" lang="fr">Harvard Global Case Competition</span></h3>
+    <p class="proj-desc"><span class="en" lang="en">Thales and Rheinmetall: a strategic and financial analysis of a merger, led as team captain, with Hensoldt as alternative target.</span><span class="fr" lang="fr">Thales et Rheinmetall : analyse stratégique et financière d'une fusion, pilotée en tant que cheffe d'équipe, avec Hensoldt comme cible alternative.</span></p>
+    <ul class="proj-stats"><li><strong>5</strong><span><span class="en" lang="en">team members</span><span class="fr" lang="fr">membres dans l'équipe</span></span></li><li><strong>3</strong><span><span class="en" lang="en">valuation methods</span><span class="fr" lang="fr">méthodes de valorisation</span></span></li><li><strong>2026</strong><span><span class="en" lang="en">Harvard University</span><span class="fr" lang="fr">Harvard University</span></span></li></ul>
+    <ul class="tags"><li>DCF</li><li>Trading comparables</li><li>Precedent transactions</li><li>Synergies</li></ul>
+    <details><summary><span class="en" lang="en">Case study</span><span class="fr" lang="fr">Étude de cas</span></summary><ul><li><span class="en" lang="en">Led a team of five through an international M&A competition.</span><span class="fr" lang="fr">Pilotage d'une équipe de cinq personnes dans une compétition internationale de M&A.</span></li><li><span class="en" lang="en">Strategic and financial analysis: sector study, DCF, trading comparables and precedent transactions.</span><span class="fr" lang="fr">Analyse stratégique et financière : étude sectorielle, DCF, comparables boursiers et transactions précédentes.</span></li><li><span class="en" lang="en">Assessment of synergies, risks and feasibility, and screening of potential acquisition targets.</span><span class="fr" lang="fr">Évaluation des synergies, des risques et de la faisabilité, et identification de cibles d'acquisition potentielles.</span></li><li><span class="en" lang="en">Formulated and presented a transaction recommendation proposing Hensoldt as an alternative target.</span><span class="fr" lang="fr">Formulation et présentation d'une recommandation proposant Hensoldt comme cible alternative.</span></li></ul></details>
+  </div>
+  <div class="proj-motif" aria-hidden="true"><svg viewBox="0 0 360 220" aria-hidden="true">
+<g class="mo-node"><rect x="14" y="40" width="96" height="36" rx="18"/><text x="62" y="63" text-anchor="middle">Thales</text>
+<rect x="14" y="144" width="96" height="36" rx="18"/><text x="62" y="167" text-anchor="middle">Rheinmetall</text></g>
+<path class="mo-line" d="M110 58 C170 58 160 110 206 110"/><path class="mo-line" d="M110 162 C170 162 160 110 206 110"/>
+<g class="mo-node hot"><rect x="206" y="92" width="140" height="36" rx="18"/><text x="276" y="115" text-anchor="middle">Hensoldt</text></g>
+<circle r="4" class="mo-pulse"><animateMotion dur="3.6s" repeatCount="indefinite" path="M110 58 C170 58 160 110 206 110"/></circle>
+<circle r="4" class="mo-pulse"><animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite" path="M110 162 C170 162 160 110 206 110"/></circle>
+<g class="mo-txt"><text x="206" y="150">alternative target</text></g></svg></div>
+</article><article class="proj reveal">
+  <div class="proj-body">
+    <p class="proj-lab"><i>03</i> <span class="en" lang="en">Quantitative finance · Portfolio · R</span><span class="fr" lang="fr">Finance quantitative · Portefeuille · R</span></p>
+    <h3><span class="en" lang="en">Luxury vs Consumer Staples</span><span class="fr" lang="fr">Luxe vs Biens de consommation de base</span></h3>
+    <p class="proj-desc"><span class="en" lang="en">Optimising a 10-asset portfolio to compare a cyclical sector with a defensive one, 2020 to 2025.</span><span class="fr" lang="fr">Optimisation d'un portefeuille de 10 actifs pour comparer un secteur cyclique et un secteur défensif, de 2020 à 2025.</span></p>
+    <ul class="proj-stats"><li><strong>10</strong><span><span class="en" lang="en">assets</span><span class="fr" lang="fr">actifs</span></span></li><li><strong>0.8683</strong><span><span class="en" lang="en">tangent portfolio Sharpe</span><span class="fr" lang="fr">Sharpe du portefeuille tangent</span></span></li><li><strong>+12.12%</strong><span><span class="en" lang="en">abnormal return, LVMH</span><span class="fr" lang="fr">rendement anormal, LVMH</span></span></li></ul>
+    <ul class="tags"><li>R</li><li>Markowitz</li><li>CAPM</li><li>Event study</li><li>Quarto</li></ul>
+    <details><summary><span class="en" lang="en">Case study</span><span class="fr" lang="fr">Étude de cas</span></summary><ul><li><span class="en" lang="en">Statistical diagnostics on the series: Jarque-Bera tests and Spearman correlation matrices to neutralise extreme values.</span><span class="fr" lang="fr">Diagnostic statistique des séries : tests de Jarque-Bera et matrices de corrélation de Spearman pour neutraliser les valeurs extrêmes.</span></li><li><span class="en" lang="en">Markowitz efficient frontier and tangent portfolio; optimal allocation via the CAL and utility.</span><span class="fr" lang="fr">Frontière efficiente de Markowitz et portefeuille tangent ; allocation optimale par la CAL et l'utilité.</span></li><li><span class="en" lang="en">Asset pricing models: CAPM, significant Jensen's alphas and multi-factor models.</span><span class="fr" lang="fr">Modèles d'évaluation d'actifs : CAPM, alphas de Jensen significatifs et modèles multi-facteurs.</span></li><li><span class="en" lang="en">Market efficiency: random walk tests (Ljung-Box, Lo-MacKinlay) and an event study on LVMH results.</span><span class="fr" lang="fr">Efficience de marché : tests de marche aléatoire (Ljung-Box, Lo-MacKinlay) et étude d'événement sur les résultats de LVMH.</span></li><li><span class="en" lang="en">Delivered as a fully reproducible Quarto report with an oral defence.</span><span class="fr" lang="fr">Livrable : rapport Quarto entièrement reproductible, avec soutenance orale.</span></li></ul></details>
+  </div>
+  <div class="proj-motif" aria-hidden="true"><svg viewBox="0 0 360 220" aria-hidden="true">
+<path class="mo-axis" d="M40 20V190H340"/>
+<path class="mo-fill" d="M70 170 C90 110 130 70 190 62 C250 56 300 60 330 62 L330 190 L70 190Z"/>
+<path class="mo-draw" d="M70 170 C90 110 130 70 190 62 C250 56 300 60 330 62"/>
+<path class="mo-line" d="M40 190 L250 52"/>
+<circle class="mo-hot" cx="190" cy="62" r="6"/>
+<g class="mo-chip"><rect x="205" y="92" width="118" height="24" rx="12"/><text x="264" y="108" text-anchor="middle">Sharpe 0.8683</text></g>
+<g class="mo-txt"><text x="46" y="208">risk</text><text x="14" y="28">return</text></g></svg></div>
+</article><article class="proj reveal">
+  <div class="proj-body">
+    <p class="proj-lab"><i>04</i> <span class="en" lang="en">Machine learning · Fraud detection</span><span class="fr" lang="fr">Machine learning · Détection de fraude</span></p>
+    <h3><span class="en" lang="en">Fraud detection</span><span class="fr" lang="fr">Détection de fraude</span></h3>
+    <p class="proj-desc"><span class="en" lang="en">Three classifiers compared on a highly imbalanced dataset, to balance real detection against false alerts.</span><span class="fr" lang="fr">Trois classifieurs comparés sur un jeu de données très déséquilibré, pour concilier détection réelle et limitation des fausses alertes.</span></p>
+    <ul class="proj-stats"><li><strong>10,000</strong><span><span class="en" lang="en">transactions</span><span class="fr" lang="fr">transactions</span></span></li><li><strong>0.20%</strong><span><span class="en" lang="en">fraud rate</span><span class="fr" lang="fr">taux de fraude</span></span></li><li><strong>3</strong><span><span class="en" lang="en">models compared</span><span class="fr" lang="fr">modèles comparés</span></span></li></ul>
+    <ul class="tags"><li>Python</li><li>Decision tree</li><li>Linear SVM</li><li>RBF SVM</li><li>ROC-AUC</li></ul>
+    <details><summary><span class="en" lang="en">Case study</span><span class="fr" lang="fr">Étude de cas</span></summary><ul><li><span class="en" lang="en">Exploratory analysis of correlations between normalised behavioural variables and the fraud target (about 20 cases).</span><span class="fr" lang="fr">Analyse exploratoire des corrélations entre variables comportementales normalisées et la variable cible (environ 20 cas).</span></li><li><span class="en" lang="en">Decision tree, linear SVM and non-linear SVM with RBF kernel, built and compared.</span><span class="fr" lang="fr">Arbre de décision, SVM linéaire et SVM non-linéaire à noyau RBF, construits et comparés.</span></li><li><span class="en" lang="en">Evaluation on accuracy, precision, recall, F1-score and ROC curve.</span><span class="fr" lang="fr">Évaluation selon l'accuracy, la précision, le rappel, le F1-score et la courbe ROC.</span></li></ul></details>
+  </div>
+  <div class="proj-motif" aria-hidden="true"><svg viewBox="0 0 360 220" aria-hidden="true">
+<path class="mo-axis" d="M60 20V190H330"/>
+<path class="mo-line" d="M60 190 L330 20"/>
+<path class="mo-fill" d="M60 190 C76 90 130 36 330 20 L330 190Z"/>
+<path class="mo-draw" d="M60 190 C76 90 130 36 330 20"/>
+<g class="mo-chip"><rect x="170" y="128" width="96" height="24" rx="12"/><text x="218" y="144" text-anchor="middle">ROC-AUC</text></g>
+<g class="mo-txt"><text x="64" y="208">false positive rate</text></g></svg></div>
+</article></div>
+</div></section>
 
-    <div class="career-line">
-      <details class="accordion-box">
-        <summary>
-          <div class="summary-left">
-            <span class="summary-meta">Sept. 2025 – Aug. 2026 · Experience</span>
-            <span class="summary-title">IT Financial Controller — BNP Paribas (IT Finance Division)</span>
-          </div>
-          <span class="summary-toggle">+</span>
-        </summary>
-        <div class="accordion-body">
-          <ul>
-            <li>Monitored and ensured reliability of financial and budgetary data across seven IT departments, covering full costs and analytical allocations.</li>
-            <li>Produced financial reports and executive dashboards to support performance tracking and decision-making.</li>
-            <li>Analyzed budget vs. forecast vs. actual variances, identifying key cost drivers and financial risks.</li>
-            <li>Led review meetings with business leads to challenge assumptions and improve forecast reliability.</li>
-          </ul>
-          <div class="tags">
-            <span class="tag">Budget &amp; Variance</span>
-            <span class="tag">Full-Cost Allocation</span>
-            <span class="tag">Reporting</span>
-          </div>
-        </div>
-      </details>
+<section id="toolkit"><div class="wrap">
+<header class="sh reveal">
+  <div class="sh-top"><span class="sh-label"><i>03</i> <span class="en" lang="en">Toolkit</span><span class="fr" lang="fr">Compétences</span></span><span class="sh-right"><span class="en" lang="en">What I use</span><span class="fr" lang="fr">Ce que j'utilise</span></span></div>
+  <h2 class="sh-title"><span class="en" lang="en">Methods and tools <em>I reach for.</em></span><span class="fr" lang="fr">Méthodes et outils <em>que j'utilise.</em></span></h2>
+  <div class="sh-line"><b></b></div>
+</header>
+<div class="tkgrid"><div class="tk reveal"><span class="tk-n">01 <span class="en" lang="en">VALUATION &AMP; M&AMP;A</span><span class="fr" lang="fr">VALORISATION &AMP; M&AMP;A</span></span><p class="tk-1"><span class="en" lang="en">DCF</span><span class="fr" lang="fr">DCF</span> · <span class="en" lang="en">Trading comparables</span><span class="fr" lang="fr">Comparables boursiers</span> · <span class="en" lang="en">Precedent transactions</span><span class="fr" lang="fr">Transactions précédentes</span></p><p class="tk-2"><span class="en" lang="en">Three-statement models</span><span class="fr" lang="fr">Modèles à trois états</span> · <span class="en" lang="en">Sensitivity analysis</span><span class="fr" lang="fr">Analyses de sensibilité</span></p><p class="tk-3"><span class="en" lang="en">M&amp;A, fundraising, business plans</span><span class="fr" lang="fr">M&amp;A, levée de fonds, business plans</span></p></div><div class="tk reveal"><span class="tk-n">02 <span class="en" lang="en">CONTROL &AMP; REPORTING</span><span class="fr" lang="fr">CONTRÔLE &AMP; REPORTING</span></span><p class="tk-1"><span class="en" lang="en">Budget vs actuals</span><span class="fr" lang="fr">Budget vs réalisé</span> · <span class="en" lang="en">Variance analysis</span><span class="fr" lang="fr">Analyse des écarts</span></p><p class="tk-2"><span class="en" lang="en">KPI dashboards</span><span class="fr" lang="fr">Tableaux de bord KPI</span> · <span class="en" lang="en">Cost allocations</span><span class="fr" lang="fr">Allocations de coûts</span></p><p class="tk-3"><span class="en" lang="en">Data reliability, performance tracking</span><span class="fr" lang="fr">Fiabilisation des données, suivi de la performance</span></p></div><div class="tk reveal"><span class="tk-n">03 <span class="en" lang="en">CREDIT &AMP; RISK</span><span class="fr" lang="fr">CRÉDIT &AMP; RISQUE</span></span><p class="tk-1"><span class="en" lang="en">Debt capacity</span><span class="fr" lang="fr">Capacité d'endettement</span> · <span class="en" lang="en">Repayment capacity</span><span class="fr" lang="fr">Capacité de remboursement</span></p><p class="tk-2"><span class="en" lang="en">Risk scenarios</span><span class="fr" lang="fr">Scénarios de risque</span> · <span class="en" lang="en">Financing sustainability</span><span class="fr" lang="fr">Soutenabilité des financements</span></p><p class="tk-3"><span class="en" lang="en">Debt ratio, remaining disposable income</span><span class="fr" lang="fr">Taux d'endettement, reste à vivre</span></p></div><div class="tk reveal"><span class="tk-n">04 <span class="en" lang="en">DATA &AMP; AI</span><span class="fr" lang="fr">DATA &AMP; IA</span></span><p class="tk-1"><span class="en" lang="en">Python (pandas, numpy)</span><span class="fr" lang="fr">Python (pandas, numpy)</span> · <span class="en" lang="en">R · SPSS</span><span class="fr" lang="fr">R · SPSS</span></p><p class="tk-2"><span class="en" lang="en">Machine Learning</span><span class="fr" lang="fr">Machine Learning</span> · <span class="en" lang="en">LLMs · AI Agents</span><span class="fr" lang="fr">LLMs · Agents IA</span></p><p class="tk-3"><span class="en" lang="en">Generative AI, econometrics</span><span class="fr" lang="fr">IA générative, économétrie</span></p></div><div class="tk reveal"><span class="tk-n">05 <span class="en" lang="en">TOOLS</span><span class="fr" lang="fr">OUTILS</span></span><p class="tk-1"><span class="en" lang="en">Excel</span><span class="fr" lang="fr">Excel</span> · <span class="en" lang="en">Power BI</span><span class="fr" lang="fr">Power BI</span></p><p class="tk-2"><span class="en" lang="en">Bloomberg</span><span class="fr" lang="fr">Bloomberg</span> · <span class="en" lang="en">Quarto</span><span class="fr" lang="fr">Quarto</span></p><p class="tk-3"><span class="en" lang="en">Excel and Power BI automation</span><span class="fr" lang="fr">Automatisation Excel et Power BI</span></p></div><div class="tk reveal"><span class="tk-n">06 <span class="en" lang="en">LANGUAGES</span><span class="fr" lang="fr">LANGUES</span></span><p class="tk-1"><span class="en" lang="en">French</span><span class="fr" lang="fr">Français</span> <small><span class="en" lang="en">native</span><span class="fr" lang="fr">natif</span></small></p><p class="tk-2"><span class="en" lang="en">English</span><span class="fr" lang="fr">Anglais</span> <small>C1 · TOEIC 875</small></p><p class="tk-3"><span class="en" lang="en">Chinese A2 · Italian A1</span><span class="fr" lang="fr">Chinois A2 · Italien A1</span></p></div></div>
+</div></section>
 
-      <details class="accordion-box">
-        <summary>
-          <div class="summary-left">
-            <span class="summary-meta">2024 – 2026 · Education</span>
-            <span class="summary-title">Master in International Finance — Rennes School of Business</span>
-          </div>
-          <span class="summary-toggle">+</span>
-        </summary>
-        <div class="accordion-body">
-          <p>
-            Taught in English: Financial &amp; Management Accounting, Corporate Finance, Quantitative Finance, Financial Engineering &amp; Commodities Trading, AI &amp; Fintech, Ethics &amp; CSR in Finance.
-          </p>
-          <div class="tags">
-            <span class="tag">English Track</span>
-            <span class="tag">Corporate &amp; Quant Finance</span>
-          </div>
-        </div>
-      </details>
+<section id="credentials"><div class="wrap">
+<header class="sh reveal">
+  <div class="sh-top"><span class="sh-label"><i>04</i> <span class="en" lang="en">Leadership &amp; credentials</span><span class="fr" lang="fr">Leadership &amp; certifications</span></span><span class="sh-right"><span class="en" lang="en">On the record</span><span class="fr" lang="fr">Preuves</span></span></div>
+  <h2 class="sh-title"><span class="en" lang="en">Proof, <em>on the record.</em></span><span class="fr" lang="fr">Des preuves, <em>noir sur blanc.</em></span></h2>
+  <div class="sh-line"><b></b></div>
+</header>
+<div class="creds">
+<article class="cred reveal"><span class="cred-big">GCCH</span><p class="cred-lab">Harvard University · 2026</p>
+<h3><span class="en" lang="en">Team leader</span><span class="fr" lang="fr">Cheffe d'équipe</span></h3><p><span class="en" lang="en">Led five people through a Thales and Rheinmetall merger case, from valuation to recommendation.</span><span class="fr" lang="fr">Pilotage de cinq personnes sur un cas de fusion Thales et Rheinmetall, de la valorisation à la recommandation.</span></p></article>
+<article class="cred reveal"><span class="cred-big">BI</span><p class="cred-lab">Breizh Investors</p>
+<h3><span class="en" lang="en">Communication lead</span><span class="fr" lang="fr">Responsable communication</span></h3><p><span class="en" lang="en">Organised conferences (Private Equity, M&amp;A) and pitch sessions; wrote sector analyses and case studies.</span><span class="fr" lang="fr">Organisation de conférences (Private Equity, M&amp;A) et de sessions de pitch ; rédaction d'analyses sectorielles et d'études de cas.</span></p></article>
+<article class="cred reveal"><span class="cred-big">4</span><p class="cred-lab">Bloomberg</p>
+<h3><span class="en" lang="en">Certifications</span><span class="fr" lang="fr">Certifications</span></h3><p><span class="en" lang="en">Market Concepts, Finance Fundamentals, Spreadsheet Analysis and ESG.</span><span class="fr" lang="fr">Market Concepts, Finance Fundamentals, Spreadsheet Analysis et ESG.</span></p></article>
+<article class="cred reveal"><span class="cred-big">C1</span><p class="cred-lab">TOEIC 875 / 990</p>
+<h3><span class="en" lang="en">Professional English</span><span class="fr" lang="fr">Anglais professionnel</span></h3><p><span class="en" lang="en">Master taught entirely in English. French native, Chinese A2, Italian A1.</span><span class="fr" lang="fr">Master dispensé en anglais. Français natif, chinois A2, italien A1.</span></p></article></div>
+<div class="certs"><div class="cert reveal"><h3><span class="en" lang="en">Finance</span><span class="fr" lang="fr">Finance</span></h3><ul><li>Bloomberg Market Concepts</li><li>Bloomberg Finance Fundamentals</li><li>Bloomberg Spreadsheet Analysis</li><li>Bloomberg Environmental Social Governance</li></ul></div><div class="cert reveal"><h3><span class="en" lang="en">Artificial intelligence</span><span class="fr" lang="fr">Intelligence artificielle</span></h3><ul><li>Large Language Models for Business</li><li>Machine Learning with Tree-Based Models in Python</li><li>Understanding Machine Learning</li><li>Introduction to AI Agents</li><li>Understanding Artificial Intelligence</li><li>Career Essentials in Generative AI (Microsoft &amp; LinkedIn)</li><li>Introduction to Python</li></ul></div><div class="cert reveal"><h3><span class="en" lang="en">Data</span><span class="fr" lang="fr">Data</span></h3><ul><li>The Data Science of Economics, Banking, and Finance (LinkedIn)</li><li>SPSS Statistics Essential Training (LinkedIn)</li></ul></div><div class="cert reveal"><h3><span class="en" lang="en">Language</span><span class="fr" lang="fr">Langue</span></h3><ul><li>TOEIC 875/990 (level C1)</li></ul></div></div>
+</div></section>
 
-      <details class="accordion-box">
-        <summary>
-          <div class="summary-left">
-            <span class="summary-meta">June – Aug. 2024 · Experience</span>
-            <span class="summary-title">Financial Analyst — La Centrale de Financement</span>
-          </div>
-          <span class="summary-toggle">+</span>
-        </summary>
-        <div class="accordion-body">
-          <ul>
-            <li>Analyzed client financial situations from income, expenses, commitments, and supporting documents.</li>
-            <li>Evaluated debt capacity, repayment sustainability, and credit risk levels.</li>
-            <li>Modeled central, optimistic, and conservative scenarios to anticipate financial risks and recommend solutions.</li>
-            <li>Tracked debt ratios, borrowing capacity, and remaining disposable income, summarizing findings for the branch manager.</li>
-          </ul>
-          <div class="tags">
-            <span class="tag">Credit Risk</span>
-            <span class="tag">Scenario Modeling</span>
-            <span class="tag">Solvency</span>
-          </div>
-        </div>
-      </details>
+<section id="experience"><div class="wrap">
+<header class="sh reveal">
+  <div class="sh-top"><span class="sh-label"><i>05</i> <span class="en" lang="en">Experience &amp; education</span><span class="fr" lang="fr">Expériences &amp; formations</span></span><span class="sh-right"><span class="en" lang="en">The path so far</span><span class="fr" lang="fr">Le parcours</span></span></div>
+  <h2 class="sh-title"><span class="en" lang="en">Where I've worked <em>and studied.</em></span><span class="fr" lang="fr">Où j'ai travaillé <em>et étudié.</em></span></h2>
+  <div class="sh-line"><b></b></div>
+</header>
+<div class="cols">
+  <div><h3 class="sub"><span class="en" lang="en">Experience</span><span class="fr" lang="fr">Expériences</span></h3><article class="job reveal">
+  <div class="job-side"><time><span class="en" lang="en">Sept. 2025 – Aug. 2026</span><span class="fr" lang="fr">Sept. 2025 – août 2026</span></time><span>Paris, France</span></div>
+  <div class="job-main"><h4><span class="en" lang="en">IT Management Controller</span><span class="fr" lang="fr">Contrôleur de gestion IT</span></h4><p class="job-org">BNP Paribas <span class="muted">| <span class="en" lang="en">IT Finance Department</span><span class="fr" lang="fr">Direction Financière IT</span></span></p><ul><li><span class="en" lang="en">Tracked and reconciled the financial and budget data of seven IT services, with control of full costs and analytical allocations.</span><span class="fr" lang="fr">Suivi et fiabilisation des données financières et budgétaires de sept services IT, avec contrôle des coûts complets et des allocations analytiques.</span></li><li><span class="en" lang="en">Produced financial reports and dashboards to monitor performance and support decision-making.</span><span class="fr" lang="fr">Production de reportings financiers et de tableaux de bord destinés au suivi de la performance et à la prise de décision.</span></li><li><span class="en" lang="en">Analysed variances between budget, estimates and actual spend, identifying the main drivers and financial risks.</span><span class="fr" lang="fr">Analyse des écarts entre budget, estimés et dépenses réalisées, avec identification des principaux facteurs de variation et risques financiers.</span></li><li><span class="en" lang="en">Ran reviews with business owners to challenge assumptions and make forecasts more reliable.</span><span class="fr" lang="fr">Organisation de revues avec les responsables métiers afin de challenger les hypothèses et de fiabiliser les prévisions.</span></li><li><span class="en" lang="en">Automated reporting files in Excel and Power BI, cutting estimate preparation time by 40%.</span><span class="fr" lang="fr">Automatisation des fichiers de restitution sous Excel et Power BI, réduisant de 40 % le temps de préparation des estimés.</span></li></ul></div>
+</article><article class="job reveal">
+  <div class="job-side"><time><span class="en" lang="en">June – Aug. 2024</span><span class="fr" lang="fr">Juin – août 2024</span></time><span>Loches, France</span></div>
+  <div class="job-main"><h4><span class="en" lang="en">Financial Analyst</span><span class="fr" lang="fr">Analyste financier</span></h4><p class="job-org">La Centrale de Financement</p><ul><li><span class="en" lang="en">Analysed clients' financial situation from income, expenses, commitments and supporting documents.</span><span class="fr" lang="fr">Analyse de la situation financière des clients à partir de leurs revenus, charges, engagements et documents justificatifs.</span></li><li><span class="en" lang="en">Assessed borrowing capacity, repayment capacity and the risk level of each file.</span><span class="fr" lang="fr">Évaluation de la capacité d'endettement, de la capacité de remboursement et du niveau de risque des dossiers.</span></li><li><span class="en" lang="en">Studied the sustainability of financing and made recommendations suited to each risk profile.</span><span class="fr" lang="fr">Étude de la soutenabilité des financements et formulation de recommandations adaptées au profil de risque.</span></li><li><span class="en" lang="en">Modelled central, optimistic and prudent scenarios to anticipate financial risks.</span><span class="fr" lang="fr">Modélisation de scénarios central, optimiste et prudent afin d'anticiper les risques financiers.</span></li><li><span class="en" lang="en">Tracked key indicators: debt ratio, borrowing capacity and remaining disposable income.</span><span class="fr" lang="fr">Suivi d'indicateurs clés tels que le taux d'endettement, la capacité d'emprunt et le reste à vivre.</span></li><li><span class="en" lang="en">Wrote financial summaries for the branch manager.</span><span class="fr" lang="fr">Rédaction de synthèses financières à destination du responsable d'agence.</span></li></ul></div>
+</article><article class="job reveal">
+  <div class="job-side"><time><span class="en" lang="en">May – Sept. 2023</span><span class="fr" lang="fr">Mai – sept. 2023</span></time><span>Abidjan, Côte d'Ivoire</span></div>
+  <div class="job-main"><h4><span class="en" lang="en">Financial Analyst</span><span class="fr" lang="fr">Analyste financier</span></h4><p class="job-org">EMYR Conseils</p><ul><li><span class="en" lang="en">Built three-statement financial models: income statement, balance sheet and cash flow.</span><span class="fr" lang="fr">Construction de modèles financiers à trois états intégrant compte de résultat, bilan et flux de trésorerie.</span></li><li><span class="en" lang="en">Analysed business plans, funding needs and financial performance of SMEs and start-ups.</span><span class="fr" lang="fr">Analyse de business plans, des besoins de financement et de la performance financière de PME et de start-up.</span></li><li><span class="en" lang="en">Carried out valuations using DCF, trading comparables and sensitivity analyses.</span><span class="fr" lang="fr">Réalisation de valorisations par DCF, comparables boursiers et analyses de sensibilité.</span></li><li><span class="en" lang="en">Took part in M&amp;A, fundraising and financial advisory missions.</span><span class="fr" lang="fr">Participation à des missions de M&amp;A, de levée de fonds et de conseil financier.</span></li><li><span class="en" lang="en">Produced sector research and prepared presentations for executives and investors.</span><span class="fr" lang="fr">Réalisation de recherches sectorielles et préparation de présentations destinées aux dirigeants et investisseurs.</span></li><li><span class="en" lang="en">Created KPI dashboards to track financial performance.</span><span class="fr" lang="fr">Création de tableaux de bord KPI pour le suivi de la performance financière.</span></li></ul></div>
+</article></div>
+  <div><h3 class="sub"><span class="en" lang="en">Education</span><span class="fr" lang="fr">Formations</span></h3>
+<article class="job reveal"><div class="job-side"><time>2024 – 2026</time><span>Rennes, France</span></div>
+<div class="job-main"><h4>Master in International Finance</h4><p class="job-org">Rennes School of Business <span class="muted">| <span class="en" lang="en">taught in English</span><span class="fr" lang="fr">cours dispensés en anglais</span></span></p>
+<p class="job-txt"><span class="en" lang="en">Core courses: financial and management accounting, introduction to programming, statistics and data analysis, corporate finance, ethics and CSR in finance, quantitative finance, AI and Fintech, financial engineering and commodities trading.</span><span class="fr" lang="fr">Cours principaux : comptabilité financière et de gestion, introduction à la programmation, statistiques et analyse de données, finance d'entreprise, éthique et RSE en finance, finance quantitative, IA et Fintech, ingénierie financière et négoce de matières premières.</span></p>
+<p class="job-txt"><strong><span class="en" lang="en">Thesis</span><span class="fr" lang="fr">Mémoire</span></strong> <span class="en" lang="en">“Integration of ESG criteria in M&amp;A transactions advised by leading investment banks: practices and economic implications”.</span><span class="fr" lang="fr">« Intégration des critères ESG dans les opérations de fusions-acquisitions conseillées par les grandes banques d'investissement : pratiques et implications économiques ».</span></p></div></article>
+<article class="job reveal"><div class="job-side"><time>2023 – 2024</time><span>Rennes, France</span></div>
+<div class="job-main"><h4>Bachelor in Management, Finance</h4><p class="job-org">Rennes School of Business <span class="muted">| <span class="en" lang="en">taught in English</span><span class="fr" lang="fr">cours dispensés en anglais</span></span></p>
+<p class="job-txt"><span class="en" lang="en">Core courses: banking systems and services, audit, financial markets and risk management, financial mathematics, human resources management.</span><span class="fr" lang="fr">Cours principaux : systèmes et services bancaires, audit, gestion des marchés financiers et des risques, mathématiques financières, gestion des ressources humaines.</span></p></div></article>
+<article class="job reveal"><div class="job-side"><time>2021 – 2023</time><span>Abidjan, Côte d'Ivoire</span></div>
+<div class="job-main"><h4>International Bachelor in Business Administration</h4><p class="job-org">Bordeaux École de Management Abidjan (BEM)</p>
+<p class="job-txt"><span class="en" lang="en">Core courses: financial management, information and management systems, taxation, labour and business law.</span><span class="fr" lang="fr">Cours principaux : gestion financière, système d'information et de gestion, fiscalité, droit du travail et des affaires.</span></p></div></article></div>
+</div>
+</div></section>
 
-      <details class="accordion-box">
-        <summary>
-          <div class="summary-left">
-            <span class="summary-meta">2023 – 2024 · Education</span>
-            <span class="summary-title">Bachelor in Management — Rennes School of Business</span>
-          </div>
-          <span class="summary-toggle">+</span>
-        </summary>
-        <div class="accordion-body">
-          <p>
-            Taught in English: Banking Systems &amp; Services, Audit, Financial Markets &amp; Risk Management, Financial Mathematics, Human Resource Management.
-          </p>
-          <div class="tags">
-            <span class="tag">Audit</span>
-            <span class="tag">Financial Markets</span>
-            <span class="tag">Risk</span>
-          </div>
-        </div>
-      </details>
+<section id="contact" class="contact"><div class="wrap">
+<header class="sh reveal">
+  <div class="sh-top"><span class="sh-label"><i>06</i> <span class="en" lang="en">Contact</span><span class="fr" lang="fr">Contact</span></span><span class="sh-right"><span class="en" lang="en">Get in touch</span><span class="fr" lang="fr">Me contacter</span></span></div>
+  <h2 class="sh-title"><span class="en" lang="en">Let's talk <em>numbers.</em></span><span class="fr" lang="fr">Parlons <em>chiffres.</em></span></h2>
+  <div class="sh-line"><b></b></div>
+</header>
+<div class="cbox reveal">
+  <div>
+    <p class="lead2"><span class="en" lang="en">Looking for a Transaction Services, M&amp;A advisory or asset management profile? My inbox is open, in France and abroad.</span><span class="fr" lang="fr">Vous cherchez un profil Transaction Services, conseil M&amp;A ou gestion d'actifs ? Ma boîte mail est ouverte, en France comme à l'international.</span></p>
+    <a class="btn solid cvbtn" href="Kady-Ramata-Binate-CV.pdf" download><span class="en" lang="en">Download my resume (PDF)</span><span class="fr" lang="fr">Télécharger mon CV (PDF)</span></a>
+  </div>
+  <div class="clinks">
+    <a class="cl" href="https://www.linkedin.com/in/kady-ramata-binate" target="_blank" rel="noopener"><span>LinkedIn</span><span>KADY-RAMATA-BINATE</span></a>
+    <a class="cl" href="mailto:Binate89@gmail.com"><span>Email</span><span>BINATE89@GMAIL.COM</span></a>
+    <button class="cl copy" id="copy" type="button" data-email="Binate89@gmail.com"><span><span class="en" lang="en">Copy</span><span class="fr" lang="fr">Copier</span></span><span class="cl-r"><span class="en" lang="en">COPY EMAIL</span><span class="fr" lang="fr">COPIER L'EMAIL</span></span></button>
+  </div>
+</div>
+</div></section>
+</main>
 
-      <details class="accordion-box">
-        <summary>
-          <div class="summary-left">
-            <span class="summary-meta">May – Sept. 2023 · Experience</span>
-            <span class="summary-title">Financial Analyst — EMYR Conseils</span>
-          </div>
-          <span class="summary-toggle">+</span>
-        </summary>
-        <div class="accordion-body">
-          <ul>
-            <li>Built 3-statement financial models (income statement, balance sheet, cash flow statement) for SMEs and startups.</li>
-            <li>Analyzed business plans, funding needs, and financial performance.</li>
-            <li>Executed DCF valuations, trading multiples, and sensitivity analyses.</li>
-            <li>Supported M&amp;A, fundraising, and advisory mandates with sector research, investor decks, and KPI dashboards.</li>
-          </ul>
-          <div class="tags">
-            <span class="tag">3-Statement Model</span>
-            <span class="tag">DCF &amp; Multiples</span>
-            <span class="tag">M&amp;A &amp; Fundraising</span>
-          </div>
-        </div>
-      </details>
+<footer><div class="wrap"><span>© 2026 Kady Ramata Binate</span><a href="#top"><span class="en" lang="en">Back to top</span><span class="fr" lang="fr">Retour en haut</span></a></div></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l,save){
+    root.setAttribute('data-lang',l);root.setAttribute('lang',l);
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});
+    var t=document.documentElement.dataset['title'+l.toUpperCase()];if(t)document.title=t;
+    if(save){try{localStorage.setItem('lang',l)}catch(e){}}
+  }
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  var q=new URLSearchParams(location.search).get('lang');
+  var start=q==='fr'||q==='en'?q:(saved||((navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en'));
+  setLang(start,false);
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l,true)})});
 
-      <details class="accordion-box">
-        <summary>
-          <div class="summary-left">
-            <span class="summary-meta">2021 – 2023 · Education</span>
-            <span class="summary-title">International BBA — Bordeaux École de Management Abidjan (BEM)</span>
-          </div>
-          <span class="summary-toggle">+</span>
-        </summary>
-        <div class="accordion-body">
-          <p>
-            Financial Management, Management Information Systems, Corporate Taxation, Business &amp; Labor Law.
-          </p>
-          <div class="tags">
-            <span class="tag">Financial Management</span>
-            <span class="tag">Taxation</span>
-            <span class="tag">Business Law</span>
-          </div>
-        </div>
-      </details>
-    </div>
-  </section>
+  var nav=document.getElementById('nav'),mb=document.getElementById('menu');
+  if(mb){mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+    nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')})})}
 
-  <!-- PROJECTS (CLICK TO EXPAND) -->
-  <section id="projects" class="container section-divider reveal">
-    <span class="section-label">Interactive Showcase</span>
-    <h2>Projects</h2>
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
 
-    <div class="vertical-stack">
-      <details class="accordion-box">
-        <summary>
-          <div class="summary-left">
-            <span class="summary-meta">M&amp;A &amp; Sustainability · 2018–2025</span>
-            <span class="summary-title">ESG Integration in European Energy M&amp;A</span>
-          </div>
-          <span class="summary-toggle">+</span>
-        </summary>
-        <div class="accordion-body">
-          <p>
-            <strong>Idea &amp; Goal:</strong> Understand how sustainability pressures reshape real deal-making in capital-intensive energy markets. Examined investment bank-advised European energy transactions to evaluate how ESG criteria influence transaction practices and economic outcomes.
-          </p>
-          <div class="tags">
-            <span class="tag">M&amp;A</span>
-            <span class="tag">ESG</span>
-            <span class="tag">Energy Sector</span>
-          </div>
-          <a href="https://github.com/kady-r-binate" target="_blank" class="inline-link">Open on GitHub →</a>
-        </div>
-      </details>
-
-      <details class="accordion-box">
-        <summary>
-          <div class="summary-left">
-            <span class="summary-meta">Econometrics · 2010–2024</span>
-            <span class="summary-title">Purchasing Power Parity (PPP) Empirical Study</span>
-          </div>
-          <span class="summary-toggle">+</span>
-        </summary>
-        <div class="accordion-body">
-          <p>
-            <strong>Idea &amp; Goal:</strong> Test classical exchange-rate theory against real macro data. Built monthly CPI ratios and modeled their econometric relationship with USD/EUR exchange rates between Germany and the United States to evaluate absolute PPP validity.
-          </p>
-          <div class="tags">
-            <span class="tag">Econometrics</span>
-            <span class="tag">FX Rates</span>
-            <span class="tag">CPI</span>
-          </div>
-          <a href="https://github.com/kady-r-binate" target="_blank" class="inline-link">Open on GitHub →</a>
-        </div>
-      </details>
-
-      <details class="accordion-box">
-        <summary>
-          <div class="summary-left">
-            <span class="summary-meta">Quantitative Finance · R · 2020–2025</span>
-            <span class="summary-title">Luxury vs. Consumer Staples Portfolio Optimization</span>
-          </div>
-          <span class="summary-toggle">+</span>
-        </summary>
-        <div class="accordion-body">
-          <p>
-            <strong>Idea &amp; Goal:</strong> Compare how cyclical luxury stocks and defensive staples balance risk, return, and market reactions. Built a 10-asset Markowitz efficient frontier (Sharpe ratio 0.8683), CAPM and multi-factor tests, random walk diagnostics, and an LVMH event study (+12.12% abnormal return) in a reproducible Quarto report.
-          </p>
-          <div class="tags">
-            <span class="tag">R</span>
-            <span class="tag">Markowitz</span>
-            <span class="tag">CAPM</span>
-            <span class="tag">Quarto</span>
-          </div>
-          <a href="https://github.com/kady-r-binate" target="_blank" class="inline-link">Open on GitHub →</a>
-        </div>
-      </details>
-
-      <details class="accordion-box">
-        <summary>
-          <div class="summary-left">
-            <span class="summary-meta">Data Science for Finance · Python</span>
-            <span class="summary-title">Fraud Detection on Imbalanced Transactions</span>
-          </div>
-          <span class="summary-toggle">+</span>
-        </summary>
-        <div class="accordion-body">
-          <p>
-            <strong>Idea &amp; Goal:</strong> Detect rare fraudulent transactions without overwhelming teams with false alerts. Benchmarked decision tree, linear SVM, and RBF SVM classifiers on 10,000 transactions (0.20% fraud rate) using precision, recall, F1-score, and ROC curves.
-          </p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">Classification</span>
-            <span class="tag">SVM</span>
-          </div>
-          <a href="https://github.com/kady-r-binate" target="_blank" class="inline-link">Open on GitHub →</a>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- TOOLS SECTION -->
-  <section id="tools" class="container section-divider reveal">
-    <span class="section-label">Technical Stack</span>
-    <h2>Tools</h2>
-    <div class="tools-grid">
-      <div class="tool-tile">
-        <div class="tool-name">Python</div>
-        <div class="tool-use">Data analysis, automation &amp; ML classification</div>
-      </div>
-      <div class="tool-tile">
-        <div class="tool-name">R &amp; Quarto</div>
-        <div class="tool-use">Portfolio optimization, econometrics &amp; reproducible reports</div>
-      </div>
-      <div class="tool-tile">
-        <div class="tool-name">Excel &amp; Power Query</div>
-        <div class="tool-use">Financial modeling, variance analysis &amp; KPI dashboards</div>
-      </div>
-      <div class="tool-tile">
-        <div class="tool-name">Bloomberg Terminal</div>
-        <div class="tool-use">Market data, financial fundamentals &amp; ESG analysis</div>
-      </div>
-      <div class="tool-tile">
-        <div class="tool-name">SPSS</div>
-        <div class="tool-use">Statistical testing &amp; data interpretation</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CERTIFICATIONS -->
-  <section id="certifications" class="container section-divider reveal">
-    <span class="section-label">Credentials</span>
-    <div class="cert-heading-row">
-      <h2>Certifications</h2>
-      <span class="cert-count">12</span>
-    </div>
-
-    <div class="cert-list">
-      <div class="cert-row">
-        <div class="cert-issuer">Bloomberg</div>
-        <ul class="cert-items">
-          <li>Bloomberg Market Concepts (BMC)</li>
-          <li>Environmental Social Governance (ESG)</li>
-          <li>Bloomberg Finance Fundamentals</li>
-        </ul>
-      </div>
-
-      <div class="cert-row">
-        <div class="cert-issuer">AI &amp; ML</div>
-        <ul class="cert-items">
-          <li>Large Language Models for Business</li>
-          <li>Machine Learning with Tree-Based Models in Python</li>
-          <li>Understanding Machine Learning</li>
-          <li>Introduction to AI Agents</li>
-          <li>Understanding Artificial Intelligence</li>
-          <li>Career Essentials in Generative AI — Microsoft &amp; LinkedIn</li>
-        </ul>
-      </div>
-
-      <div class="cert-row">
-        <div class="cert-issuer">Programming</div>
-        <ul class="cert-items">
-          <li>Introduction to Python</li>
-        </ul>
-      </div>
-
-      <div class="cert-row">
-        <div class="cert-issuer">Data &amp; Stats</div>
-        <ul class="cert-items">
-          <li>The Data Science of Economics, Banking, and Finance — LinkedIn</li>
-          <li>SPSS Statistics Essential Training — LinkedIn</li>
-        </ul>
-      </div>
-
-      <div class="cert-row">
-        <div class="cert-issuer">Language</div>
-        <ul class="cert-items">
-          <li>TOEIC — 875 / 990</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer id="contact">
-    <div class="footer-links">
-      <a href="mailto:Binate89@gmail.com">Binate89@gmail.com</a>
-      <a href="https://github.com/kady-r-binate" target="_blank">GitHub</a>
-      <a href="https://www.linkedin.com/in/votre-profil" target="_blank">LinkedIn</a>
-    </div>
-    <p>© 2026 Kady Ramata Binate</p>
-  </footer>
-
-  <script>
-    const aura = document.getElementById('cursorAura');
-    window.addEventListener('mousemove', (e) => {
-      if (aura) {
-        aura.style.left = e.clientX + 'px';
-        aura.style.top = e.clientY + 'px';
-      }
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-  </script>
-
+  var cp=document.getElementById('copy');
+  if(cp){cp.addEventListener('click',function(){
+    var em=cp.dataset.email,lab=cp.querySelector('.cl-r'),old=lab.innerHTML;
+    function done(){lab.textContent=root.lang==='fr'?'COPIÉ ✓':'COPIED ✓';setTimeout(function(){lab.innerHTML=old},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(em).then(done,function(){location.href='mailto:'+em})}
+    else{location.href='mailto:'+em}
+  })}
+})();
+</script>
 </body>
 </html>
